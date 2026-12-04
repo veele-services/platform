@@ -11,6 +11,7 @@ import { cleanupTicketUploads, processTicketScans } from "@/lib/tickets/scan-wor
 import { ticketRpc } from "@/lib/tickets/rpc";
 import { processManagementSignals } from "@/lib/management-cockpit/worker";
 import { ticketWorkerHealthy } from "@/lib/tickets/worker-health";
+import { readWorkerQueueReadiness } from "@/lib/operations/worker-queue-readiness";
 
 function secretMatches(header: string | null, expected: string | undefined) {
  if (!header || !expected) return false;
@@ -39,15 +40,19 @@ export async function POST(request:Request){
  const objectReminders=await admin.rpc("process_object_reminders");if(objectReminders.error)throw new Error("Objectherinneringen konden niet worden verwerkt.");
  const customerReminders=await admin.rpc("process_customer_reminders");if(customerReminders.error)throw new Error("Klantherinneringen konden niet worden verwerkt.");
  const managementSignals=await processManagementSignals();
- const expiredSignatureUploads=await cleanupExpiredSignatureUploads();
+ const readiness=await readWorkerQueueReadiness(admin),queues=readiness.queues;
+ const expiredSignatureUploads=queues.expiredSignatureUploads?await cleanupExpiredSignatureUploads():0;
  const ticketDeadlines=await ticketRpc(admin,"process_ticket_deadlines",{});
  // Only historical ticket rows remain here. New ticket fanout is central.
- const ticketDeliveries=await processTicketDeliveries();
- const crmNotifications=await prepareCrmNotifications();
- const notificationDeliveries=await processNotificationDeliveries();
- const deferredMail=await processDeferredMail();
- const ticketScans=await processTicketScans();const expiredTicketUploads=await cleanupTicketUploads();
- const outcome={claimed:data?.length??0,sent,failed,livePlanning:livePlanning.data,qualificationFollowup:qualificationFollowup.data,contractPlanning:contractPlanning.data,dossier,objectReminders:objectReminders.data,customerReminders:customerReminders.data,managementSignals,expiredSignatureUploads,ticketDeadlines,ticketDeliveries,crmNotifications,notificationDeliveries,deferredMail,ticketScans,expiredTicketUploads};
- const healthy=ticketWorkerHealthy(outcome)&&notificationDeliveries.failed===0&&notificationDeliveries.uncertain===0&&deferredMail.failed===0;
+ const ticketDeliveries=queues.ticketDeliveries?await processTicketDeliveries():{claimed:0,sent:0,failed:0,uncertain:0,cancelled:0};
+ const crmNotifications=queues.crmNotifications?await prepareCrmNotifications():0;
+ // CRM preparation can create central deliveries after the readiness snapshot.
+ const notificationDeliveries=queues.notificationDeliveries||queues.crmNotifications?await processNotificationDeliveries():{claimed:0,sent:0,failed:0,uncertain:0,suppressed:0,deferred:0,cancelled:0};
+ const deferredMail=queues.deferredMail?await processDeferredMail():{claimed:0,sent:0,failed:0,deferred:0,suppressed:0};
+ const ticketScans=queues.ticketScans?await processTicketScans():{claimed:0,clean:0,rejected:0,failed:0};
+ // Scanning can release an expired upload's lease in this same worker turn.
+ const expiredTicketUploads=queues.expiredTicketUploads||queues.ticketScans?await cleanupTicketUploads():0;
+ const outcome={claimed:data?.length??0,sent,failed,queueReadiness:readiness.healthy?"ok":"unavailable",livePlanning:livePlanning.data,qualificationFollowup:qualificationFollowup.data,contractPlanning:contractPlanning.data,dossier,objectReminders:objectReminders.data,customerReminders:customerReminders.data,managementSignals,expiredSignatureUploads,ticketDeadlines,ticketDeliveries,crmNotifications,notificationDeliveries,deferredMail,ticketScans,expiredTicketUploads};
+ const healthy=readiness.healthy&&ticketWorkerHealthy(outcome)&&notificationDeliveries.failed===0&&notificationDeliveries.uncertain===0&&deferredMail.failed===0;
  return NextResponse.json({status:healthy?"ok":"degraded",...outcome},{status:healthy?200:503,headers:{"cache-control":"no-store"}});
 }
