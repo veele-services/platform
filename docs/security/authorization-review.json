@@ -845,14 +845,17 @@
     },
     {
       "id": "code:app/(workspace)/api/worker/route.ts",
-      "surfaceFingerprint": "78d6fe694cf1d41c610b7c270376606cc667648a9c93c4e12030b0b943a9129f",
+      "surfaceFingerprint": "cf598799dcbde7adc919edd51ed9f7c6397cd46b867ea59b7b322af7165a6400",
       "status": "corrected-and-rechecked",
       "evidence": [
         "docs/security/operational-chain-review-2026-10-18.md#contractreeksen-en-opvolging",
         "supabase/migrations/20261017232527_operational_chain_completion.sql",
         "scripts/test-operational-chain.mjs",
         "scripts/test-operational-chain-upgrade.mjs",
-        "lib/work-orders/recurrence.test.ts"
+        "lib/work-orders/recurrence.test.ts",
+        "docs/security/worker-queue-readiness-review.md",
+        "app/(workspace)/api/worker/route.test.ts",
+        "scripts/test-worker-queue-readiness.mjs"
       ]
     },
     {
@@ -3463,6 +3466,16 @@
         "manual-completion-audit:2026-10-01",
         "docs/security/release-security-verification.md#gericht-bewijs-en-regressies",
         "scripts/check-security-surface.mjs"
+      ]
+    },
+    {
+      "id": "code:lib/operations/worker-queue-readiness.ts",
+      "surfaceFingerprint": "413a04b8c91fc573788918678e5c2b204940e1796456df86395bd80788b97559",
+      "status": "controlled",
+      "evidence": [
+        "docs/security/worker-queue-readiness-review.md",
+        "app/(workspace)/api/worker/route.test.ts",
+        "scripts/test-worker-queue-readiness.mjs"
       ]
     },
     {
@@ -7786,14 +7799,17 @@
     },
     {
       "id": "operation:package.json",
-      "surfaceFingerprint": "ac53be0a22c744ee686463bd4912cd65b2a8b96f81d193904d8e13ab574841d2",
+      "surfaceFingerprint": "edc25be0cbe39e1d6f0ce4a08f4cf39eeb9f55d982d83b905652e530096518f4",
       "status": "corrected-and-rechecked",
       "evidence": [
         "docs/security/task-controls-authorization-review.md",
         "docs/architecture/task-controls.md",
         "scripts/test-task-controls.mjs",
         "scripts/test-task-controls-concurrency.mjs",
-        "scripts/test-security-catalog.mjs"
+        "scripts/test-security-catalog.mjs",
+        "docs/security/worker-queue-readiness-review.md",
+        "app/(workspace)/api/worker/route.test.ts",
+        "scripts/test-worker-queue-readiness.mjs"
       ]
     },
     {
@@ -8230,11 +8246,14 @@
     },
     {
       "id": "operation:scripts/migration-manifest.json",
-      "surfaceFingerprint": "572ce7ed083aea734d8ee061b1146fe0485a695ac4051001031fa008d2015d3c",
+      "surfaceFingerprint": "4b29154b9ff6f8d9a94434d7af587c5e4d07c352edc5ce0d8b736740e377f65b",
       "status": "corrected-and-rechecked",
       "evidence": [
         "docs/security/task-controls-authorization-review.md: native 183-migration replay preserves all prior 182 statement hashes",
-        "scripts/verify-local-migration-manifest.ts"
+        "scripts/verify-local-migration-manifest.ts",
+        "docs/security/worker-queue-readiness-review.md",
+        "app/(workspace)/api/worker/route.test.ts",
+        "scripts/test-worker-queue-readiness.mjs"
       ]
     },
     {
@@ -14597,6 +14616,16 @@
       ]
     },
     {
+      "id": "rpc:private.worker_queue_readiness()",
+      "surfaceFingerprint": "02491c22b4db5efce5a76751943d0bb625723af9d5e2239f947715823292105a",
+      "status": "controlled",
+      "evidence": [
+        "docs/security/worker-queue-readiness-review.md",
+        "app/(workspace)/api/worker/route.test.ts",
+        "scripts/test-worker-queue-readiness.mjs"
+      ]
+    },
+    {
       "id": "rpc:public.accept_object_proposal(target_tenant uuid, target_proposal uuid)",
       "surfaceFingerprint": "d3806fc724dda36a033f8b3d7039d24dcd972adfcce2b02a02109d72889caa07",
       "status": "controlled",
@@ -18476,6 +18505,16 @@
         "scripts/test-management-mutation-replies.mjs",
         "scripts/test-management-roles.mjs",
         "docs/architecture/management-rpc-permissions.json"
+      ]
+    },
+    {
+      "id": "rpc:public.worker_queue_readiness()",
+      "surfaceFingerprint": "d873e5fcc8cd6e3635dac0b4546f331355bbdfa1f9e412a7b11dbbd6f7b6ee3a",
+      "status": "controlled",
+      "evidence": [
+        "docs/security/worker-queue-readiness-review.md",
+        "app/(workspace)/api/worker/route.test.ts",
+        "scripts/test-worker-queue-readiness.mjs"
       ]
     }
   ]

@@ -10670,6 +10670,7 @@ export type Database = {
         Args: { input: Json; target_tenant: string }
         Returns: Json
       }
+      worker_queue_readiness: { Args: never; Returns: Json }
       work_order_dossier: {
         Args: { target_order: string; target_tenant: string }
         Returns: Json

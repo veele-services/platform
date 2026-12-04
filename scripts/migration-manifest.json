@@ -916,6 +916,11 @@
       "version": "20261021053000",
       "name": "task_catalogue_rate_unit_access",
       "sha256": "5ad5766dea3076e0da8071c173ef563d1d332e1b82236ff02c6662dfbba7d510"
+    },
+    {
+      "version": "20261204210958",
+      "name": "worker_queue_readiness",
+      "sha256": "b5c38afcaa935cd38fa90a300f95acc2a0e0368ebdcdc20d20936bc2c7f32056"
     }
   ]
 }

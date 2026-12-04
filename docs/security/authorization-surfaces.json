@@ -771,7 +771,7 @@
         "rpc:process_object_reminders",
         "rpc:process_qualification_followup"
       ],
-      "source_sha256": "2c9a6c55d40811cd2b886f64e9982ae7b1305e8d885463d02291488730799d38"
+      "source_sha256": "fec9400b1830ac3145aa4d647a0da391f3931b1225f4fdc9b7c6955844a1c6b3"
     },
     {
       "id": "code:app/(workspace)/app/[view]/page.tsx",
@@ -3720,6 +3720,18 @@
         "rpc:personnel_qualification_gaps"
       ],
       "source_sha256": "7412251af135531020c4afb46653f4df99284cf804432474cbd0ba6e2e8d5f63"
+    },
+    {
+      "id": "code:lib/operations/worker-queue-readiness.ts",
+      "exports": [
+        "readWorkerQueueReadiness"
+      ],
+      "classification": "data-access-module",
+      "observedControls": [],
+      "resources": [
+        "rpc:worker_queue_readiness"
+      ],
+      "source_sha256": "48121b6c1d4dd8d768e801fd3c2609e2cda9500cbfd3aacae9ef810c6820ea43"
     },
     {
       "id": "code:lib/payments/access.ts",
@@ -9135,7 +9147,7 @@
     {
       "id": "operation:package.json",
       "classification": "operation",
-      "source_sha256": "a010fd8384d0fe357bd82e721a94dcaac1a3a5dc91676cda884a881dce1e3138"
+      "source_sha256": "1e07fb66494d66f1c59583ccb2f563c2b0887ea0f7d9c74757b3a76496b79316"
     },
     {
       "id": "operation:patches/braces@3.0.3.patch",
@@ -9315,7 +9327,7 @@
     {
       "id": "operation:scripts/migration-manifest.json",
       "classification": "operation",
-      "source_sha256": "2c18122a5f07d995291c8cb5b3e7c51fedc94a04456d5a4559e2d74bd6d93052"
+      "source_sha256": "f8bf68080bda4b9e14b3f5a4179779b6cc5d84adc2ab235ae38558e3940ba13e"
     },
     {
       "id": "operation:scripts/migration-manifest.ts",
@@ -14079,6 +14091,15 @@
       "definition_sha256": "8483e974cd7b246e0b2452ce8e581f51892532c4b8548aa3db12177a543948fa"
     },
     {
+      "id": "rpc:private.worker_queue_readiness()",
+      "classification": "private-function",
+      "security_definer": true,
+      "anonymous": false,
+      "authenticated": false,
+      "service": true,
+      "definition_sha256": "47db00d617937cffda01942a6d9b3f6e28cf593736e78b2bfd357f092303dca8"
+    },
+    {
       "id": "rpc:public.accept_object_proposal(target_tenant uuid, target_proposal uuid)",
       "classification": "public-rpc",
       "security_definer": true,
@@ -16867,6 +16888,15 @@
       "authenticated": true,
       "service": false,
       "definition_sha256": "774c5b9006fc603fccd2794c566aa8cb5dc4992d4cbccfad2e61ae80ef26540f"
+    },
+    {
+      "id": "rpc:public.worker_queue_readiness()",
+      "classification": "public-rpc",
+      "security_definer": false,
+      "anonymous": false,
+      "authenticated": false,
+      "service": true,
+      "definition_sha256": "7b4ce7e4deb5fd4cf0aab2b4dd847d1b8c09465becfa881dc48ec870954ee444"
     }
   ]
 }
